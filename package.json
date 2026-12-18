@@ -1,0 +1,1 @@
+{"description":"Meterline LLM Cost Optimizer - Day 1 static MVP","name":"meterline-llm-cost-optimizer","private":true,"scripts":{"lint":"node --check js/models.js && node --check js/cost-engine.js && node --check js/intake.js && node --check js/app.js","test":"node tests/run-tests.js"},"version":"0.1.0"}
