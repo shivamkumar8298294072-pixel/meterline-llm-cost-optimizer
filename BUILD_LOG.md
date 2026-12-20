@@ -7,3 +7,8 @@
 ## 2026-12-19 (Day 2)
 - Done: re-ran local checks — lint pass, 11/11 tests pass. Added/verified CI workflow (.github/workflows/ci.yml: checkout, Node 20, npm run lint, npm test on push to main and pull requests).
 - Next: verify official pricing for all providers and update PRICING_SOURCES.md/MODEL_TIERS.md, deploy live URL, lead backend + email, LLM intake endpoint with spend cap, dynamic OG, 3 real customer conversations.
+
+## 2026-12-20 (Day 3)
+- Done: real pricing for OpenAI/Anthropic/Google Gemini in js/models.js (checked 2026-12-19), PRICING_SOURCES.md table with dates/notes, .nojekyll for GitHub Pages deploy, tests re-run.
+- Deploy: GitHub Pages from main branch root -> https://shivamkumar8298294072-pixel.github.io/meterline-llm-cost-optimizer/
+- Next: verify Mistral/DeepSeek/open-weight pricing (Day 4), lead backend + email, LLM intake endpoint with spend cap, dynamic OG, 3 real customer conversations.
