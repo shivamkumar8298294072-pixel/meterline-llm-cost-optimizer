@@ -1,20 +1,20 @@
-// SAMPLE pricing for Day 1 scaffold ONLY. Verify every price on official
-// provider pricing pages before submission (see PRICING_SOURCES.md).
+// Pricing: OpenAI/Anthropic/Google verified 2026-12-19 (Day 3, see
+// PRICING_SOURCES.md). Mistral/DeepSeek/open-weight still SAMPLE, verify Day 4.
 // Prices are USD per 1M tokens: input / output.
 (function (root) {
   const MODELS = [
     // OpenAI
-    { id:'gpt-flagship', provider:'OpenAI', name:'GPT Flagship (sample)', tier:'flagship', inPrice:5, outPrice:15, cacheFactor:0.1, batchFactor:0.5 },
-    { id:'gpt-mid', provider:'OpenAI', name:'GPT Mid (sample)', tier:'mid', inPrice:1, outPrice:4, cacheFactor:0.1, batchFactor:0.5 },
-    { id:'gpt-small', provider:'OpenAI', name:'GPT Small (sample)', tier:'small', inPrice:0.15, outPrice:0.6, cacheFactor:0.1, batchFactor:0.5 },
+    { id:'gpt-flagship', provider:'OpenAI', name:'GPT-6.3 Astra', tier:'flagship', inPrice:8, outPrice:40, cacheFactor:0.05, batchFactor:0.5 },
+    { id:'gpt-mid', provider:'OpenAI', name:'GPT-6.2 Sol', tier:'mid', inPrice:2, outPrice:10, cacheFactor:0.1, batchFactor:0.5 },
+    { id:'gpt-small', provider:'OpenAI', name:'GPT-6 Luna', tier:'small', inPrice:0.10, outPrice:0.50, cacheFactor:0.1, batchFactor:0.5 },
     // Anthropic
-    { id:'claude-flagship', provider:'Anthropic', name:'Claude Flagship (sample)', tier:'flagship', inPrice:15, outPrice:75, cacheFactor:0.1, batchFactor:0.5 },
-    { id:'claude-mid', provider:'Anthropic', name:'Claude Mid (sample)', tier:'mid', inPrice:3, outPrice:15, cacheFactor:0.1, batchFactor:0.5 },
-    { id:'claude-small', provider:'Anthropic', name:'Claude Small (sample)', tier:'small', inPrice:0.8, outPrice:4, cacheFactor:0.1, batchFactor:0.5 },
+    { id:'claude-flagship', provider:'Anthropic', name:'Claude Fable 5.2', tier:'flagship', inPrice:8, outPrice:40, cacheFactor:0.1, batchFactor:0.5 },
+    { id:'claude-mid', provider:'Anthropic', name:'Claude Sonnet 5.5', tier:'mid', inPrice:2, outPrice:10, cacheFactor:0.1, batchFactor:0.5 },
+    { id:'claude-small', provider:'Anthropic', name:'Claude Haiku 5.5', tier:'small', inPrice:0.10, outPrice:0.50, cacheFactor:0.1, batchFactor:0.5 },
     // Google Gemini
-    { id:'gemini-flagship', provider:'Google Gemini', name:'Gemini Flagship (sample)', tier:'flagship', inPrice:2.5, outPrice:10, cacheFactor:0.25, batchFactor:0.5 },
-    { id:'gemini-mid', provider:'Google Gemini', name:'Gemini Mid (sample)', tier:'mid', inPrice:0.3, outPrice:2.5, cacheFactor:0.25, batchFactor:0.5 },
-    { id:'gemini-small', provider:'Google Gemini', name:'Gemini Small (sample)', tier:'small', inPrice:0.1, outPrice:0.4, cacheFactor:0.25, batchFactor:0.5 },
+    { id:'gemini-flagship', provider:'Google Gemini', name:'Gemini 4 Carbon', tier:'flagship', inPrice:4, outPrice:20, cacheFactor:0.25, batchFactor:0.5 },
+    { id:'gemini-mid', provider:'Google Gemini', name:'Gemini 3.8 Flash', tier:'mid', inPrice:0.75, outPrice:3.75, cacheFactor:0.25, batchFactor:0.5 },
+    { id:'gemini-small', provider:'Google Gemini', name:'Gemini 3.5 Flash-Lite', tier:'small', inPrice:0.30, outPrice:2.50, cacheFactor:0.25, batchFactor:0.5 },
     // Mistral
     { id:'mistral-flagship', provider:'Mistral', name:'Mistral Flagship (sample)', tier:'flagship', inPrice:2, outPrice:6, cacheFactor:0.1, batchFactor:0.5 },
     { id:'mistral-mid', provider:'Mistral', name:'Mistral Mid (sample)', tier:'mid', inPrice:0.4, outPrice:2, cacheFactor:0.1, batchFactor:0.5 },
