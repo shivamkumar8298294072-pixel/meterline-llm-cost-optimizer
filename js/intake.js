@@ -37,7 +37,7 @@
     else if (/gemini|google/.test(t)) modelId = 'gemini-flagship';
     else if (/mistral/.test(t)) modelId = 'mistral-flagship';
     else if (/deepseek/.test(t)) modelId = 'deepseek-flagship';
-    else if (/llama|open.?weight|groq|together/.test(t)) modelId = 'llama-flagship';
+    else if (/llama|open.?weight|groq|together/.test(t)) modelId = 'ow-flagship';
     else if (/gpt|openai/.test(t)) modelId = /mini|small|cheap/.test(t) ? 'gpt-small' : 'gpt-flagship';
 
     const ok = t.trim().length >= 10;
