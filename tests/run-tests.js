@@ -41,7 +41,7 @@ test('cache and batch each add saving', () => {
   assert(batched.optimised < plain.optimised);
 });
 test('Meterline lever is 20% of remaining, not of current', () => {
-  const r = engine.analyseLine({ ...base, modelId: 'llama-small', quality: 'cheapest' });
+  const r = engine.analyseLine({ ...base, modelId: 'ow-small', quality: 'cheapest' });
   assert(r.levers.meterline <= r.current * 0.2 + 0.01);
 });
 test('multi-line analyse totals and annual = monthly x12', () => {
