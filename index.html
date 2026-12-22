@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meterline LLM Cost Optimizer — find your AI savings</title>
 <meta name="description" content="Describe your LLM workload and instantly see cheaper models, caching, batch and routing savings.">
-<!-- TODO: dynamic OG image per shared report (serverless). Static tags for Day 1. -->
+<meta name="theme-color" content="#071a4d">
+<link rel="canonical" href="https://shivamkumar8298294072-pixel.github.io/meterline-llm-cost-optimizer/">
+<link rel="icon" href="assets/meterline-mark.jpg">
+<!-- Static OG tags: GitHub Pages has no server, so per-report dynamic OG
+     images would need a serverless endpoint. Shared links still carry the
+     workload in ?r= and never the email/company. -->
 <meta property="og:title" content="Meterline LLM Cost Optimizer">
 <meta property="og:description" content="How much could you save on LLM APIs? Check in 60 seconds.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://shivamkumar8298294072-pixel.github.io/meterline-llm-cost-optimizer/">
+<meta property="og:image" content="https://shivamkumar8298294072-pixel.github.io/meterline-llm-cost-optimizer/assets/meterline-glass-m.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meterline LLM Cost Optimizer">
+<meta name="twitter:description" content="How much could you save on LLM APIs? Check in 60 seconds.">
+<meta name="twitter:image" content="https://shivamkumar8298294072-pixel.github.io/meterline-llm-cost-optimizer/assets/meterline-glass-m.jpg">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -36,7 +46,7 @@
     <label for="english">Your workload</label>
     <textarea id="english" rows="3" placeholder="e.g. We use Claude for support chat, 200000 requests a month, 1500 input tokens and 400 output tokens, same system prompt every time"></textarea>
     <button id="parseBtn" type="button">Fill the form for me</button>
-    <p id="parseMsg" role="status"></p>
+    <p id="parseMsg" role="status" aria-live="polite"></p>
   </section>
 
   <section aria-labelledby="form-h">
@@ -54,7 +64,7 @@
       <div><span>You save / year</span><strong id="saveOut"></strong></div>
     </div>
     <p id="verdict"></p>
-    <canvas id="chart" width="720" height="280" aria-label="Savings by lever chart"></canvas>
+    <canvas id="chart" width="720" height="280" role="img" aria-label="Savings by lever chart"></canvas>
     <div id="perLine"></div>
     <h3>Top 3 cheapest options (first line)</h3>
     <div id="top3"></div>
@@ -64,11 +74,11 @@
       <label>Email <input type="email" id="leadEmail" required autocomplete="email"></label>
       <label>Company <input id="leadCompany" autocomplete="organization"></label>
       <label>Role <input id="leadRole"></label>
-      <button class="primary" type="submit">Email me this report</button>
-      <p id="leadMsg" role="status"></p>
+      <button class="primary" type="submit">Save + open email draft with report</button>
+      <p id="leadMsg" role="status" aria-live="polite"></p>
     </form>
     <button id="shareBtn" type="button">Copy shareable link</button>
-    <p id="shareMsg" role="status"></p>
+    <p id="shareMsg" role="status" aria-live="polite"></p>
   </section>
 </main>
 <footer><p>Meterline committed-use discount shown as a flat 20% off list. No login needed; email is only asked after results.</p></footer>
@@ -92,9 +102,9 @@
   </fieldset>
 </template>
 
-<script src="js/models.js"></script>
-<script src="js/cost-engine.js"></script>
-<script src="js/intake.js"></script>
-<script src="js/app.js"></script>
+<script defer src="js/models.js"></script>
+<script defer src="js/cost-engine.js"></script>
+<script defer src="js/intake.js"></script>
+<script defer src="js/app.js"></script>
 </body>
 </html>

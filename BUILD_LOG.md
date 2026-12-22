@@ -17,3 +17,13 @@
 - Done (prepared locally, shown to Shivam before upload): verified Mistral, DeepSeek and open-weight hosted (Together AI) pricing; no sample prices remain; removed the Day 1 sample-price banner from index.html; PRICING_SOURCES.md updated with peak/off-peak note.
 - Honest limits: DeepSeek has only two API models, so mid/small are Flash peak vs off-peak; open-weight rows switched from Llama to Together's GLM/MiniMax card because no public Llama cache/batch rate is listed; a first cut with factor 1 failed the cache test, which is how this was caught.
 - Next: Shivam approval, then commit/upload (Day 4 of 5); lead backend + email; 3 real customer conversations (Shivam talks to people himself); submit by 24 Dec 23:59 IST, not early.
+
+## 2026-12-22 (Day 5)
+- Done (prepared locally, shown to Shivam before upload): intake parser fix for k/lakh/million/crore volumes (500k bug found in live testing 21 Dec), regression test added, 12/12 tests pass. Filled the doc set that was still skeletons: README status, ARCHITECTURE, MODEL_TIERS, PROMPTS, TESTS, GTM, UNIT_ECONOMICS, LANDING_COPY, METRICS, RETRO draft; DEVLOG.md added.
+- Honest limits: lead-capture email backend and optional LLM intake endpoint still not wired; rule-based intake covers the demo, no visitor data leaves the browser. CUSTOMER_CONVERSATIONS still needs 3 real conversations — not fabricated.
+- Next: Shivam approval, then commit/upload (Day 5 of 5 commit days); 3 real customer conversations; final submit by 24 Dec 23:59 IST, not early.
+
+## 2026-12-22 (Day 5, extra polish)
+- Static OG/Twitter image tags + canonical + favicon (per-report dynamic OG needs a serverless endpoint; GitHub Pages cannot do it).
+- Lead form now opens a prefilled email draft with the report summary in the visitor's own mail app; still no automatic sending and no data leaves the browser until the visitor presses Send.
+- Accessibility: aria-live status messages, chart role=img; scripts deferred.

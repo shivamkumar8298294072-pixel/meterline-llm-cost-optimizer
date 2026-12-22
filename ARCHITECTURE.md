@@ -1,9 +1,25 @@
 # Architecture
-Vanilla HTML/CSS/JS, no build step: fastest to ship, deploys anywhere static
-(Vercel/Netlify), Lighthouse-friendly, Shivam's current skill set (HTML/CSS/JS).
-TypeScript/React rejected for Day 1 speed; revisit if state grows.
-- js/models.js — catalogue, 6 providers x flagship/mid/small (sample prices)
-- js/cost-engine.js — deterministic math, lever order downgrade>cache>batch>routing>Meterline, no double-count
-- js/intake.js — rule-based English parser fallback; LLM serverless endpoint TODO (key server-side, rate limit, daily spend cap)
-- js/app.js — form persistence (localStorage), results, canvas chart, share link (?r=, email stripped), lead placeholder
-TODO: /api/leads + /api/intake serverless, DB (Supabase/Neon), Resend email, dynamic OG.
+
+Static site, no build step, no server, no secrets in the client.
+
+- `index.html` / `styles.css` — single page: workload form, plain-English
+  intake box, results, savings chart, top-3 cheaper models, share link.
+- `js/models.js` — price catalogue: 6 providers (OpenAI, Anthropic, Google
+  Gemini, Mistral, DeepSeek, open-weight hosted on Together) x
+  flagship/mid/small. USD per 1M tokens, cache and batch factors per model.
+  Also the routing assumption table (easy-traffic share by task).
+- `js/cost-engine.js` — deterministic maths only. Current cost, cheapest
+  model at the chosen quality bar, and each saving lever applied in order
+  (downgrade -> caching -> batch -> routing -> Meterline 20%) so levers
+  never double-count: they sum exactly to the total saving (tested).
+- `js/intake.js` — rule-based plain-English parser (provider, request
+  volume incl. k/lakh/million/crore, tokens, cache/batch hints, task).
+  Works with AI off; an LLM endpoint is optional future work and would be
+  server-side only with a $5/day visitor spend cap.
+- `js/app.js` — page wiring, rendering, shareable URL state (workload only;
+  email/company stripped before sharing).
+- `tests/run-tests.js` — 12 Node tests, run in CI (GitHub Actions, Node 20,
+  lint + test on push/PR). Deploy: GitHub Pages from `main`.
+
+Data flow: visitor input -> intake parser or form -> cost engine ->
+results/chart/top-3 -> optional share link. Nothing is sent to a server.
