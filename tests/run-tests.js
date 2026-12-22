@@ -58,6 +58,12 @@ test('intake parses provider, volume, tokens, cache hint', () => {
   assert(r.ok && r.line.requests === 200000 && r.line.inputTokens === 1500);
   assert(r.line.modelId.startsWith('claude') && r.line.prefixShare > 0);
 });
+test('intake parses lakh / million request volumes', () => {
+  assert.strictEqual(parseEnglish('Claude support chat, 5 lakh chats a month').line.requests, 500000);
+  assert.strictEqual(parseEnglish('Claude support chat, 2 million requests a month').line.requests, 2000000);
+  assert.strictEqual(parseEnglish('Claude support chat, 500k requests a month').line.requests, 500000);
+  assert.strictEqual(parseEnglish('Claude support chat, 500000 requests a month').line.requests, 500000);
+});
 test('intake fallback on empty/garbage input', () => {
   const r = parseEnglish('');
   assert.strictEqual(r.ok, false);
