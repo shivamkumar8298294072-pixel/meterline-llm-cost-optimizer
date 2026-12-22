@@ -2,6 +2,7 @@
   const { MODELS, TASKS } = window.MeterlineModels;
   const $ = s => document.querySelector(s);
   const money = n => '$' + n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+  let lastResult = null;
 
   function addLine(data) {
     const node = $('#lineTpl').content.cloneNode(true);
@@ -64,6 +65,7 @@
     const lines = readLines();
     if (!lines.length) return;
     const r = window.MeterlineEngine.analyse(lines);
+    lastResult = r;
     $('#results').hidden = false;
     $('#curOut').textContent = money(r.current);
     $('#optOut').textContent = money(r.optimised);
@@ -111,8 +113,11 @@
       $('#lines').innerHTML = ''; addLine(r.line); save();
     }
   };
-  // TODO backend: POST /api/leads (Supabase/Neon) + Resend email, IP rate limit.
-  // Day 1 placeholder stores locally only and says so honestly.
+  // No backend yet (GitHub Pages is static): the lead is saved on this
+  // device only, and the report goes out as a draft in the visitor's own
+  // mail app. Nothing is sent automatically and the page says so.
+  // A real backend would POST /api/leads with IP rate limit + a
+  // transactional email provider; that needs accounts/keys we do not have.
   $('#leadForm').onsubmit = e => {
     e.preventDefault();
     const lead = { email: $('#leadEmail').value, company: $('#leadCompany').value,
@@ -121,7 +126,21 @@
       const all = JSON.parse(localStorage.getItem('meterline-leads') || '[]');
       all.push(lead); localStorage.setItem('meterline-leads', JSON.stringify(all));
     } catch (err) {}
-    $('#leadMsg').textContent = 'Saved on this device (demo). Email sending connects with the backend next.';
+    const r = lastResult;
+    const body = r
+      ? 'My Meterline LLM savings report\n\nCurrent: ' + money(r.current) + '/month\n' +
+        'Optimised: ' + money(r.optimised) + '/month\nYou save: ' + money(r.annualSaving) + '/year\n\n' +
+        'Report link: ' + location.origin + location.pathname + '?r=' + btoa(JSON.stringify(readLines()))
+      : 'My Meterline LLM savings report';
+    const a = document.createElement('a');
+    a.href = 'mailto:' + encodeURIComponent(lead.email) +
+      '?subject=' + encodeURIComponent('Your Meterline LLM savings report') +
+      '&body=' + encodeURIComponent(body);
+    a.textContent = 'Open email draft with this report';
+    const msg = $('#leadMsg');
+    msg.textContent = 'Saved on this device. Automatic email needs a backend (not wired yet) — ';
+    msg.appendChild(a);
+    msg.appendChild(document.createTextNode(' and press Send in your mail app.'));
   };
   $('#shareBtn').onclick = async () => {
     const url = location.origin + location.pathname + '?r=' + btoa(JSON.stringify(readLines()));

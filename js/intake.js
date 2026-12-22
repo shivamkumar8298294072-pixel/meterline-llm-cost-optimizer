@@ -11,8 +11,12 @@
       if (m) { inferred.push(label); return parseFloat(m[1].replace(/,/g, '')); }
       return fallback;
     };
-    let requests = num(/([\d,]+(?:\.\d+)?)\s*(?:k|thousand)?\s*(?:requests|calls|queries|chats)/, 100000, 'requests');
-    if (/\d\s*k\b/.test(t) && requests < 10000) requests *= 1000;
+    let requests = num(/([\d,]+(?:\.\d+)?)\s*(?:k|thousand|lakh|lac|million|crore|m)?\s*(?:requests|calls|queries|chats)/, 100000, 'requests');
+    const unit = t.match(/[\d,]+(?:\.\d+)?\s*(k|thousand|lakh|lac|million|crore|m)\s*(?:requests|calls|queries|chats)/);
+    if (unit) {
+      const mult = { k: 1000, thousand: 1000, lakh: 100000, lac: 100000, million: 1000000, m: 1000000, crore: 10000000 }[unit[1]];
+      if (mult && requests < mult) requests *= mult;
+    }
     const inputTokens = num(/([\d,]+)\s*(?:input|prompt)\s*tokens/, 1000, 'inputTokens');
     const outputTokens = num(/([\d,]+)\s*(?:output|response|completion)\s*tokens/, 500, 'outputTokens');
     const prefixShare = /same (?:system )?prompt|repeated|cache/.test(t) ? 0.6 : 0;
